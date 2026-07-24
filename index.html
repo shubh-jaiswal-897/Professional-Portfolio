@@ -1,0 +1,797 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shubh Jaiswal — Full-Stack Developer & Computer Science Engineer</title>
+  <meta name="description" content="Portfolio of Shubh Jaiswal - Full-Stack Web Developer & Computer Science Engineer specializing in Python, Django, React JS, and modern spatial UI/UX design." />
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,300;0,400;0,600;0,700;1,400&family=Outfit:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  
+  <!-- FontAwesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <!-- Master Styles -->
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body class="obsidian-theme">
+
+  <!-- Interactive Anti-Gravity Fluid Canvas -->
+  <canvas id="fluid-canvas"></canvas>
+
+  <!-- Custom Cursor Glow -->
+  <div id="cursor-glow" class="cursor-glow"></div>
+  <div id="cursor-dot" class="cursor-dot"></div>
+
+  <!-- Toast Notification -->
+  <div id="toast-notification" class="toast-notification">
+    <i class="fa-solid fa-circle-check toast-icon"></i>
+    <span id="toast-message">Copied to clipboard!</span>
+  </div>
+
+  <!-- Navigation Header -->
+  <header class="glass-header">
+    <div class="header-container">
+      <a href="#hero" class="brand-logo">
+        <span class="brand-initials">SJ</span>
+        <span class="brand-name">Shubh<span class="text-cyan">.dev</span></span>
+      </a>
+
+      <nav class="nav-links" id="nav-links">
+        <a href="#hero" class="nav-link active">Home</a>
+        <a href="#experience" class="nav-link">Experience</a>
+        <a href="#projects" class="nav-link">Projects</a>
+        <a href="#tech-orbit" class="nav-link">Tech Orbit</a>
+        <a href="#contact" class="nav-link">Contact</a>
+      </nav>
+
+      <div class="header-actions">
+        <button id="sound-toggle-btn" class="icon-btn glass-btn" title="Toggle Sci-Fi Ambient Audio">
+          <i class="fa-solid fa-volume-xmark" id="sound-icon"></i>
+        </button>
+        <a href="#contact" class="status-pill glass-pill">
+          <span class="pulse-dot"></span>
+          <span>Available for Hire</span>
+        </a>
+        <button class="mobile-toggle" id="mobile-menu-btn" aria-label="Toggle Menu">
+          <i class="fa-solid fa-bars-staggered"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN CONTAINER -->
+  <main class="page-content">
+
+    <!-- HERO SECTION -->
+    <section id="hero" class="hero-section">
+      <div class="hero-ambient-lights">
+        <div class="light-orb cyan-orb"></div>
+        <div class="light-orb violet-orb"></div>
+      </div>
+
+      <div class="container hero-grid">
+        <!-- Hero Text Content -->
+        <div class="hero-text-block">
+          <div class="badge-tag glass-tag">
+            <i class="fa-solid fa-wand-magic-sparkles text-cyan"></i>
+            <span>Anti-Gravity Fluid Spatial UI/UX</span>
+          </div>
+
+          <h1 class="hero-title">
+            <span class="gradient-text-cyan-violet">Shubh Jaiswal</span>
+            <span class="hero-subtitle-line">Full-Stack Web Developer</span>
+            <span class="hero-subtitle-sub">&amp; Computer Science Engineer</span>
+          </h1>
+
+          <div class="hero-contact-bar glass-card">
+            <div class="contact-item" id="hero-email-item" data-copy="sj7518378908@gmail.com">
+              <i class="fa-regular fa-envelope text-cyan"></i>
+              <span>sj7518378908@gmail.com</span>
+              <i class="fa-regular fa-copy copy-icon"></i>
+            </div>
+            <span class="divider-dot">•</span>
+            <div class="contact-item" id="hero-phone-item" data-copy="+917518378908">
+              <i class="fa-solid fa-phone text-violet"></i>
+              <span>+(91) 7518378908</span>
+              <i class="fa-regular fa-copy copy-icon"></i>
+            </div>
+            <span class="divider-dot">•</span>
+            <div class="contact-item">
+              <i class="fa-solid fa-location-dot text-cyan"></i>
+              <span>Siswa, Maharajganj, UP</span>
+            </div>
+          </div>
+
+          <p class="hero-description">
+            Crafting high-performance backend systems with <strong class="text-cyan">Django</strong> &amp; <strong class="text-violet">Python</strong>, coupled with dynamic <strong class="text-cyan">React JS</strong> frontends and anti-gravity spatial experiences. Architecting scalable REST APIs, relational databases, and enterprise full-stack web platforms.
+          </p>
+
+          <div class="hero-cta-group">
+            <a href="#projects" class="cta-btn primary-glass-btn">
+              <span>Explore Bento Projects</span>
+              <i class="fa-solid fa-arrow-right-long"></i>
+            </a>
+            <button id="resume-btn" class="cta-btn secondary-glass-btn">
+              <i class="fa-solid fa-file-arrow-down"></i>
+              <span>View Resume</span>
+            </button>
+            <a href="#contact" class="cta-btn outline-neon-btn">
+              <span>Let's Connect</span>
+            </a>
+          </div>
+
+          <!-- Quick Stat Counters -->
+          <div class="hero-stats-row">
+            <div class="stat-box glass-box">
+              <span class="stat-number gradient-cyan">15+</span>
+              <span class="stat-label">Full-Stack Apps Built</span>
+            </div>
+            <div class="stat-box glass-box">
+              <span class="stat-number gradient-violet">1.2 Yrs</span>
+              <span class="stat-label">Techpile Industry Training</span>
+            </div>
+            <div class="stat-box glass-box">
+              <span class="stat-number gradient-cyan">99.9%</span>
+              <span class="stat-label">Clean Code &amp; API Uptime</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Hero Zero-Gravity Floating Code Snippet Cards -->
+        <div class="hero-code-cards-wrapper">
+          <div class="zero-gravity-container" id="zero-gravity-stage">
+            
+            <!-- Code Card 1: Python Django REST -->
+            <div class="glass-code-card floating-card card-python" data-speed="1.2">
+              <div class="card-glass-header">
+                <div class="traffic-lights">
+                  <span class="light red"></span>
+                  <span class="light yellow"></span>
+                  <span class="light green"></span>
+                </div>
+                <div class="card-title-bar">
+                  <i class="fa-brands fa-python text-cyan"></i>
+                  <span>api_views.py</span>
+                </div>
+                <button class="copy-snippet-btn" data-snippet="python" title="Copy Code">
+                  <i class="fa-regular fa-copy"></i>
+                </button>
+              </div>
+              <pre class="code-content"><code class="language-python"><span class="k text-violet">from</span> rest_framework.views <span class="k text-violet">import</span> APIView
+<span class="k text-violet">from</span> rest_framework.response <span class="k text-violet">import</span> Response
+
+<span class="k text-cyan">class</span> <span class="nc text-cyan">SamacharIndiaStream</span>(APIView):
+    <span class="k text-violet">def</span> <span class="nf text-cyan">get</span>(self, request):
+        news = NewsAggregator.fetch_top_headlines(
+            category=request.GET.get(<span class="s">'cat'</span>, <span class="s">'tech'</span>)
+        )
+        <span class="k text-violet">return</span> Response({<span class="s">'status'</span>: <span class="s">'success'</span>, <span class="s">'data'</span>: news})</code></pre>
+              <div class="card-glow-edge"></div>
+            </div>
+
+            <!-- Code Card 2: Django Backend POS Controller -->
+            <div class="glass-code-card floating-card card-django" data-speed="-1.5">
+              <div class="card-glass-header">
+                <div class="traffic-lights">
+                  <span class="light red"></span>
+                  <span class="light yellow"></span>
+                  <span class="light green"></span>
+                </div>
+                <div class="card-title-bar">
+                  <i class="fa-solid fa-server text-violet"></i>
+                  <span>pos_controller.py</span>
+                </div>
+                <button class="copy-snippet-btn" data-snippet="django" title="Copy Code">
+                  <i class="fa-regular fa-copy"></i>
+                </button>
+              </div>
+              <pre class="code-content"><code class="language-python"><span class="c"># Restaurant POS Role-Based Checkout</span>
+<span class="nd">@login_required</span>
+<span class="nd">@role_required</span>([<span class="s">'Manager'</span>, <span class="s">'Cashier'</span>])
+<span class="k text-violet">def</span> <span class="nf text-cyan">process_table_bill</span>(request, table_id):
+    table = get_object_or_404(Table, id=table_id)
+    invoice = table.calculate_totals(tax_rate=<span class="m">0.05</span>)
+    invoice.status = <span class="s">'PAID'</span>
+    invoice.save()
+    <span class="k text-violet">return</span> JsonResponse({<span class="s">'bill_no'</span>: invoice.code})</code></pre>
+              <div class="card-glow-edge"></div>
+            </div>
+
+            <!-- Code Card 3: C Language Algorithm -->
+            <div class="glass-code-card floating-card card-c" data-speed="0.8">
+              <div class="card-glass-header">
+                <div class="traffic-lights">
+                  <span class="light red"></span>
+                  <span class="light yellow"></span>
+                  <span class="light green"></span>
+                </div>
+                <div class="card-title-bar">
+                  <i class="fa-solid fa-code text-cyan"></i>
+                  <span>memory_alloc.c</span>
+                </div>
+                <button class="copy-snippet-btn" data-snippet="c" title="Copy Code">
+                  <i class="fa-regular fa-copy"></i>
+                </button>
+              </div>
+              <pre class="code-content"><code class="language-c"><span class="k text-violet">#include</span> <span class="s">&lt;stdio.h&gt;</span>
+<span class="k text-violet">#include</span> <span class="s">&lt;stdlib.h&gt;</span>
+
+<span class="kt text-cyan">int*</span> <span class="nf text-cyan">allocate_buffer</span>(<span class="kt">size_t</span> n) {
+    <span class="kt text-cyan">int*</span> ptr = (<span class="kt text-cyan">int*</span>)malloc(n * <span class="k text-violet">sizeof</span>(<span class="kt">int</span>));
+    <span class="k text-violet">if</span> (!ptr) <span class="k text-violet">return</span> <span class="k">NULL</span>;
+    <span class="k text-violet">return</span> ptr; <span class="c">// Zero-gravity pointer</span>
+}</code></pre>
+              <div class="card-glow-edge"></div>
+            </div>
+
+            <!-- Code Card 4: Java OOP Architecture -->
+            <div class="glass-code-card floating-card card-java" data-speed="-1.1">
+              <div class="card-glass-header">
+                <div class="traffic-lights">
+                  <span class="light red"></span>
+                  <span class="light yellow"></span>
+                  <span class="light green"></span>
+                </div>
+                <div class="card-title-bar">
+                  <i class="fa-brands fa-java text-violet"></i>
+                  <span>BigMartService.java</span>
+                </div>
+                <button class="copy-snippet-btn" data-snippet="java" title="Copy Code">
+                  <i class="fa-regular fa-copy"></i>
+                </button>
+              </div>
+              <pre class="code-content"><code class="language-java"><span class="k text-violet">public class</span> <span class="nc text-cyan">OrderService</span> {
+    <span class="k text-violet">public</span> Order <span class="nf text-cyan">createOrder</span>(User user, Cart cart) {
+        Order order = <span class="k text-violet">new</span> Order(user.getId());
+        order.setItems(cart.getItems());
+        <span class="k text-violet">return</span> orderRepository.save(order);
+    }
+}</code></pre>
+              <div class="card-glow-edge"></div>
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- EXPERIENCE & EDUCATION TIMELINE SECTION -->
+    <section id="experience" class="section-padding experience-section">
+      <div class="container">
+        <div class="section-header">
+          <div class="badge-tag glass-tag">
+            <i class="fa-solid fa-briefcase text-cyan"></i>
+            <span>Career Milestones</span>
+          </div>
+          <h2 class="section-title">Experience &amp; Education</h2>
+          <p class="section-description">
+            Hands-on backend development training and computer science engineering foundation.
+          </p>
+        </div>
+
+        <div class="timeline-wrapper">
+          <div class="timeline-line">
+            <div class="timeline-progress"></div>
+          </div>
+
+          <!-- Timeline Item 1: Experience -->
+          <div class="timeline-item timeline-left">
+            <div class="timeline-badge glass-badge">
+              <i class="fa-solid fa-laptop-code text-cyan"></i>
+            </div>
+            <div class="timeline-content glass-card glowing-hover">
+              <div class="timeline-meta">
+                <span class="timeline-date-chip text-cyan"><i class="fa-regular fa-calendar"></i> Aug 2024 - Oct 2025</span>
+                <span class="timeline-type-chip">Professional Training</span>
+              </div>
+              <h3 class="timeline-title">Web Development Training, Django Backend &amp; UI Integration</h3>
+              <h4 class="timeline-company text-violet">
+                <i class="fa-solid fa-building"></i> Techpile Technology Pvt. Ltd.
+              </h4>
+              <p class="timeline-text">
+                Underwent intensive industrial training focused on full-stack web engineering with Python &amp; Django. Designed robust database models, custom authentication logic, dynamic REST APIs, and integrated pixel-perfect responsive user interfaces.
+              </p>
+              <div class="tech-tag-cloud">
+                <span class="tech-badge">Python</span>
+                <span class="tech-badge">Django</span>
+                <span class="tech-badge">SQLite3</span>
+                <span class="tech-badge">HTML5/CSS3</span>
+                <span class="tech-badge">JavaScript</span>
+                <span class="tech-badge">Bootstrap</span>
+                <span class="tech-badge">REST API</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Timeline Item 2: Education -->
+          <div class="timeline-item timeline-right">
+            <div class="timeline-badge glass-badge">
+              <i class="fa-solid fa-graduation-cap text-violet"></i>
+            </div>
+            <div class="timeline-content glass-card glowing-hover">
+              <div class="timeline-meta">
+                <span class="timeline-date-chip text-violet"><i class="fa-regular fa-calendar"></i> Diploma Program</span>
+                <span class="timeline-type-chip">Computer Science Engineering</span>
+              </div>
+              <h3 class="timeline-title">Diploma in Computer Science</h3>
+              <h4 class="timeline-company text-cyan">
+                <i class="fa-solid fa-university"></i> Mahamaya Polytechnic of Information Technology, Gorakhpur
+              </h4>
+              <p class="timeline-text">
+                Gained strong fundamentals in Data Structures &amp; Algorithms, Object-Oriented Programming (C, Java), Database Management Systems (SQL), Operating Systems, Software Engineering, and Computer Networks.
+              </p>
+              <div class="tech-tag-cloud">
+                <span class="tech-badge">Data Structures</span>
+                <span class="tech-badge">C Language</span>
+                <span class="tech-badge">Java</span>
+                <span class="tech-badge">DBMS &amp; SQL</span>
+                <span class="tech-badge">Web Basics</span>
+                <span class="tech-badge">OOP Architecture</span>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- PROJECTS BENTO GRID SECTION -->
+    <section id="projects" class="section-padding bento-section">
+      <div class="container">
+        <div class="section-header">
+          <div class="badge-tag glass-tag">
+            <i class="fa-solid fa-cubes text-violet"></i>
+            <span>Featured Innovations</span>
+          </div>
+          <h2 class="section-title">Projects Bento Grid</h2>
+          <p class="section-description">
+            Anti-gravity modular showcases highlighting full-stack engineering, Django backends, and live interactive feature sets.
+          </p>
+
+          <!-- Filter Pills -->
+          <div class="bento-filter-bar">
+            <button class="filter-btn active" data-filter="all">All Projects</button>
+            <button class="filter-btn" data-filter="django">Django Backends</button>
+            <button class="filter-btn" data-filter="react">React &amp; JS</button>
+            <button class="filter-btn" data-filter="fullstack">Full-Stack</button>
+          </div>
+        </div>
+
+        <!-- BENTO GRID -->
+        <div class="bento-grid">
+
+          <!-- Bento Card 1: Samachar India (Large Featured) -->
+          <div class="bento-card bento-hero-card glass-card glowing-cyan-edge" data-category="django fullstack">
+            <div class="bento-card-bg">
+              <div class="gradient-glow glow-cyan"></div>
+            </div>
+
+            <div class="bento-header">
+              <div class="bento-badge text-cyan">
+                <i class="fa-solid fa-newspaper"></i> News Aggregator Platform
+              </div>
+              <span class="bento-status">Live Project</span>
+            </div>
+
+            <div class="bento-body">
+              <h3 class="bento-title">Samachar India</h3>
+              <p class="bento-summary">
+                Comprehensive news portal categorized into <span class="highlight-cyan">Politics</span>, <span class="highlight-cyan">Business</span>, <span class="highlight-cyan">Tech</span>, and <span class="highlight-cyan">Sports</span>. Aggregates live headlines, supports category filtering, breaking news ticker, and clean article reader experience.
+              </p>
+
+              <!-- Interactive Mock Category Preview Bar -->
+              <div class="samachar-preview-widget glass-box">
+                <div class="widget-tabs">
+                  <span class="widget-tab active" data-tab="tech"><i class="fa-solid fa-microchip"></i> Tech</span>
+                  <span class="widget-tab" data-tab="politics"><i class="fa-solid fa-landmark"></i> Politics</span>
+                  <span class="widget-tab" data-tab="business"><i class="fa-solid fa-chart-line"></i> Business</span>
+                  <span class="widget-tab" data-tab="sports"><i class="fa-solid fa-trophy"></i> Sports</span>
+                </div>
+                <div class="widget-feed" id="samachar-feed">
+                  <div class="feed-headline">
+                    <span class="feed-tag text-cyan">TECH BREAKING</span>
+                    <p class="feed-title">India Achieves New Milestone in AI &amp; Cloud Infrastructure Engineering</p>
+                  </div>
+                </div>
+              </div>
+
+              <div class="bento-tech-row">
+                <span class="bento-tech-tag"><i class="fa-brands fa-python text-cyan"></i> Python</span>
+                <span class="bento-tech-tag"><i class="fa-solid fa-server text-violet"></i> Django</span>
+                <span class="bento-tech-tag"><i class="fa-solid fa-database"></i> SQLite3</span>
+                <span class="bento-tech-tag"><i class="fa-brands fa-html5"></i> HTML5</span>
+                <span class="bento-tech-tag"><i class="fa-brands fa-css3-alt"></i> CSS3</span>
+                <span class="bento-tech-tag"><i class="fa-brands fa-js"></i> JavaScript</span>
+              </div>
+            </div>
+
+            <div class="bento-actions">
+              <button class="bento-btn primary-btn open-modal-btn" data-project="samachar">
+                <span>Explore Live Demo</span>
+                <i class="fa-solid fa-up-right-from-square"></i>
+              </button>
+              <button class="bento-btn secondary-btn view-code-btn" data-project="samachar">
+                <i class="fa-brands fa-github"></i>
+                <span>Source Code</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Bento Card 2: Inventory Management System (Restaurant POS) -->
+          <div class="bento-card glass-card glowing-violet-edge" data-category="django fullstack">
+            <div class="bento-card-bg">
+              <div class="gradient-glow glow-violet"></div>
+            </div>
+
+            <div class="bento-header">
+              <div class="bento-badge text-violet">
+                <i class="fa-solid fa-utensils"></i> Restaurant POS &amp; Billing App
+              </div>
+              <span class="bento-status">Enterprise POS</span>
+            </div>
+
+            <div class="bento-body">
+              <h3 class="bento-title">Inventory Management System</h3>
+              <p class="bento-summary">
+                Full-featured restaurant POS application with Django backend, SQLite storage, role-based access control (Admin, Cashier, Kitchen Manager), real-time bill generation, stock alert warnings, and revenue analytics.
+              </p>
+
+              <!-- Interactive Billing Mini Demo -->
+              <div class="pos-mini-widget glass-box">
+                <div class="pos-row">
+                  <span>Paneer Butter Masala (x2)</span>
+                  <span class="text-cyan">₹ 560</span>
+                </div>
+                <div class="pos-row">
+                  <span>Butter Naan (x4)</span>
+                  <span class="text-cyan">₹ 160</span>
+                </div>
+                <div class="pos-total-row">
+                  <span>Subtotal + 5% GST:</span>
+                  <strong class="text-violet">₹ 756.00</strong>
+                </div>
+              </div>
+
+              <div class="bento-tech-row">
+                <span class="bento-tech-tag"><i class="fa-brands fa-python text-cyan"></i> Python</span>
+                <span class="bento-tech-tag"><i class="fa-solid fa-server text-violet"></i> Django</span>
+                <span class="bento-tech-tag"><i class="fa-solid fa-database"></i> SQLite</span>
+                <span class="bento-tech-tag"><i class="fa-brands fa-bootstrap"></i> Bootstrap 5</span>
+                <span class="bento-tech-tag"><i class="fa-solid fa-lock"></i> RBAC Security</span>
+              </div>
+            </div>
+
+            <div class="bento-actions">
+              <button class="bento-btn primary-btn open-modal-btn" data-project="inventory">
+                <span>Explore POS Demo</span>
+                <i class="fa-solid fa-cash-register"></i>
+              </button>
+              <button class="bento-btn secondary-btn view-code-btn" data-project="inventory">
+                <i class="fa-brands fa-github"></i>
+                <span>Code Architecture</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Bento Card 3: Big Mart (E-Commerce Web App) -->
+          <div class="bento-card glass-card glowing-cyan-edge" data-category="django react fullstack">
+            <div class="bento-card-bg">
+              <div class="gradient-glow glow-cyan"></div>
+            </div>
+
+            <div class="bento-header">
+              <div class="bento-badge text-cyan">
+                <i class="fa-solid fa-cart-shopping"></i> E-Commerce Platform
+              </div>
+              <span class="bento-status">REST API Integrated</span>
+            </div>
+
+            <div class="bento-body">
+              <h3 class="bento-title">Big Mart</h3>
+              <p class="bento-summary">
+                E-commerce application featuring dynamic product catalog search, category filtering, cart management, customer authentication, order checkout workflow, and dynamic Django REST endpoints.
+              </p>
+
+              <!-- Interactive E-Commerce Item Search Bar -->
+              <div class="bigmart-widget glass-box">
+                <div class="search-input-sim">
+                  <i class="fa-solid fa-magnifying-glass text-cyan"></i>
+                  <span id="typing-search-text">Searching 'Smartphones &amp; Laptops'...</span>
+                </div>
+                <div class="product-pills-row">
+                  <span class="prod-pill"><i class="fa-solid fa-bolt text-yellow"></i> Deal of the Day</span>
+                  <span class="prod-pill"><i class="fa-solid fa-shield-halved text-cyan"></i> Verified Seller</span>
+                </div>
+              </div>
+
+              <div class="bento-tech-row">
+                <span class="bento-tech-tag"><i class="fa-brands fa-python text-cyan"></i> Python</span>
+                <span class="bento-tech-tag"><i class="fa-solid fa-server text-violet"></i> Django</span>
+                <span class="bento-tech-tag"><i class="fa-brands fa-react text-cyan"></i> React JS</span>
+                <span class="bento-tech-tag"><i class="fa-solid fa-gears"></i> REST APIs</span>
+                <span class="bento-tech-tag"><i class="fa-solid fa-database"></i> SQLite3</span>
+              </div>
+            </div>
+
+            <div class="bento-actions">
+              <button class="bento-btn primary-btn open-modal-btn" data-project="bigmart">
+                <span>View Store Demo</span>
+                <i class="fa-solid fa-bag-shopping"></i>
+              </button>
+              <button class="bento-btn secondary-btn view-code-btn" data-project="bigmart">
+                <i class="fa-brands fa-github"></i>
+                <span>Repository</span>
+              </button>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- TECH STACK ORBIT SECTION -->
+    <section id="tech-orbit" class="section-padding tech-orbit-section">
+      <div class="container">
+        <div class="section-header">
+          <div class="badge-tag glass-tag">
+            <i class="fa-solid fa-atom text-cyan"></i>
+            <span>Spatial Technology Sphere</span>
+          </div>
+          <h2 class="section-title">3D Tech Stack Orbit</h2>
+          <p class="section-description">
+            Interactive 3D frosted glass spheres orbiting around a central full-stack core in zero gravity. Drag or hover over any node to inspect proficiency metrics.
+          </p>
+        </div>
+
+        <div class="orbit-container-wrapper glass-card">
+          <!-- Controls bar -->
+          <div class="orbit-controls-bar">
+            <div class="orbit-status text-cyan">
+              <i class="fa-solid fa-rotate"></i> 3D Gravity Engine Active
+            </div>
+            <div class="orbit-speed-control">
+              <label for="orbit-speed"><i class="fa-solid fa-gauge-high"></i> Orbit Speed:</label>
+              <input type="range" id="orbit-speed" min="0.2" max="3.0" step="0.1" value="1.0" />
+            </div>
+            <button id="reset-orbit-btn" class="icon-text-btn glass-btn">
+              <i class="fa-solid fa-arrow-rotate-left"></i> Reset Perspective
+            </button>
+          </div>
+
+          <!-- 3D Orbit Canvas -->
+          <div class="orbit-canvas-stage">
+            <canvas id="orbit-canvas"></canvas>
+            
+            <!-- Hover Card Popover -->
+            <div id="orbit-tooltip" class="orbit-tooltip glass-card hidden">
+              <div class="tooltip-header">
+                <i class="tech-tooltip-icon" id="tooltip-icon"></i>
+                <h4 id="tooltip-title">Tech Name</h4>
+              </div>
+              <p id="tooltip-desc">Skill description</p>
+              <div class="tooltip-metric">
+                <span>Proficiency Level:</span>
+                <div class="metric-bar"><div class="metric-fill" id="tooltip-fill"></div></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Orbit Stack Tags List -->
+          <div class="orbit-tags-footer">
+            <span class="orbit-tag active" data-tech="Python"><i class="fa-brands fa-python text-cyan"></i> Python</span>
+            <span class="orbit-tag" data-tech="Django"><i class="fa-solid fa-server text-violet"></i> Django</span>
+            <span class="orbit-tag" data-tech="React JS"><i class="fa-brands fa-react text-cyan"></i> React JS</span>
+            <span class="orbit-tag" data-tech="Node JS"><i class="fa-brands fa-node-js text-green"></i> Node JS</span>
+            <span class="orbit-tag" data-tech="Tailwind CSS"><i class="fa-solid fa-wind text-cyan"></i> Tailwind CSS</span>
+            <span class="orbit-tag" data-tech="Bootstrap"><i class="fa-brands fa-bootstrap text-violet"></i> Bootstrap</span>
+            <span class="orbit-tag" data-tech="MySQL"><i class="fa-solid fa-database text-cyan"></i> MySQL</span>
+            <span class="orbit-tag" data-tech="SQLite3"><i class="fa-solid fa-database text-violet"></i> SQLite3</span>
+            <span class="orbit-tag" data-tech="MongoDB"><i class="fa-solid fa-leaf text-green"></i> MongoDB</span>
+            <span class="orbit-tag" data-tech="C"><i class="fa-solid fa-code text-cyan"></i> C</span>
+            <span class="orbit-tag" data-tech="Java"><i class="fa-brands fa-java text-violet"></i> Java</span>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT FOOTER SECTION -->
+    <section id="contact" class="section-padding contact-section">
+      <div class="container">
+        
+        <div class="contact-wrapper glass-card glowing-cyan-edge">
+          <div class="contact-grid">
+
+            <!-- Left Info Block -->
+            <div class="contact-info-col">
+              <div class="badge-tag glass-tag">
+                <i class="fa-solid fa-paper-plane text-cyan"></i>
+                <span>Direct Connection</span>
+              </div>
+
+              <h2 class="contact-title">Let's Build Something Extraordinary</h2>
+              <p class="contact-subtext">
+                Whether you need a robust Django backend, an enterprise POS system, an e-commerce platform, or a modern full-stack web application, feel free to drop a message!
+              </p>
+
+              <div class="contact-methods-list">
+                
+                <div class="contact-method-card glass-box glowing-hover" id="copy-email-card" data-copy="sj7518378908@gmail.com">
+                  <div class="method-icon-box cyan-glow">
+                    <i class="fa-regular fa-envelope"></i>
+                  </div>
+                  <div class="method-details">
+                    <span class="method-label">Direct Email</span>
+                    <strong class="method-value">sj7518378908@gmail.com</strong>
+                  </div>
+                  <button class="copy-method-btn" title="Copy Email">
+                    <i class="fa-regular fa-copy"></i>
+                  </button>
+                </div>
+
+                <div class="contact-method-card glass-box glowing-hover" id="copy-phone-card" data-copy="+917518378908">
+                  <div class="method-icon-box violet-glow">
+                    <i class="fa-solid fa-phone"></i>
+                  </div>
+                  <div class="method-details">
+                    <span class="method-label">Phone &amp; WhatsApp</span>
+                    <strong class="method-value">+(91) 7518378908</strong>
+                  </div>
+                  <button class="copy-method-btn" title="Copy Phone">
+                    <i class="fa-regular fa-copy"></i>
+                  </button>
+                </div>
+
+                <div class="contact-method-card glass-box">
+                  <div class="method-icon-box cyan-glow">
+                    <i class="fa-solid fa-location-dot"></i>
+                  </div>
+                  <div class="method-details">
+                    <span class="method-label">Location</span>
+                    <strong class="method-value">Siswa, Maharajganj, Uttar Pradesh, India</strong>
+                  </div>
+                </div>
+
+              </div>
+
+              <div class="social-links-row">
+                <a href="https://github.com" target="_blank" class="social-btn glass-btn" aria-label="GitHub">
+                  <i class="fa-brands fa-github"></i>
+                </a>
+                <a href="https://linkedin.com" target="_blank" class="social-btn glass-btn" aria-label="LinkedIn">
+                  <i class="fa-brands fa-linkedin-in"></i>
+                </a>
+                <a href="mailto:sj7518378908@gmail.com" class="social-btn glass-btn" aria-label="Email">
+                  <i class="fa-regular fa-envelope"></i>
+                </a>
+                <a href="tel:+917518378908" class="social-btn glass-btn" aria-label="Call">
+                  <i class="fa-solid fa-phone"></i>
+                </a>
+              </div>
+            </div>
+
+            <!-- Right Form Block -->
+            <div class="contact-form-col">
+              <form id="contact-form" class="glass-form">
+                <h3 class="form-heading">Send a Message</h3>
+
+                <div class="form-group">
+                  <label for="form-name">Your Full Name</label>
+                  <div class="input-with-icon">
+                    <i class="fa-regular fa-user"></i>
+                    <input type="text" id="form-name" required placeholder="e.g. Alex Mercer" />
+                  </div>
+                </div>
+
+                <div class="form-group">
+                  <label for="form-email">Your Email Address</label>
+                  <div class="input-with-icon">
+                    <i class="fa-regular fa-envelope"></i>
+                    <input type="email" id="form-email" required placeholder="e.g. alex@example.com" />
+                  </div>
+                </div>
+
+                <div class="form-group">
+                  <label for="form-subject">Subject / Project Interest</label>
+                  <div class="input-with-icon">
+                    <i class="fa-solid fa-heading"></i>
+                    <input type="text" id="form-subject" required placeholder="e.g. Django Full-Stack Application" />
+                  </div>
+                </div>
+
+                <div class="form-group">
+                  <label for="form-message">Message</label>
+                  <textarea id="form-message" rows="4" required placeholder="Describe your project requirement or inquiry..."></textarea>
+                </div>
+
+                <!-- 3D Neon Glass CTA Button -->
+                <button type="submit" class="cta-neon-glass-btn" id="submit-btn">
+                  <span class="btn-glow-border"></span>
+                  <span class="btn-content">
+                    <span>Let's Connect — Shubh Jaiswal</span>
+                    <i class="fa-solid fa-paper-plane text-cyan"></i>
+                  </span>
+                </button>
+              </form>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- Footer Bottom Bar -->
+        <footer class="footer-bottom">
+          <p>© 2026 Shubh Jaiswal. Designed &amp; Engineered with Anti-Gravity Spatial Aesthetics.</p>
+          <p class="footer-subtext">Django Backend • React JS • Computer Science Engineering</p>
+        </footer>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- MODAL DIALOGS -->
+
+  <!-- Modal 1: Live Project Preview Modal -->
+  <div id="project-modal" class="modal-backdrop hidden">
+    <div class="modal-card glass-card">
+      <button class="modal-close-btn" id="modal-close"><i class="fa-solid fa-xmark"></i></button>
+      <div class="modal-body" id="modal-body-content">
+        <!-- Dynamic Content Injected Here -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal 2: Resume Preview Modal -->
+  <div id="resume-modal" class="modal-backdrop hidden">
+    <div class="modal-card glass-card resume-modal-card">
+      <button class="modal-close-btn" id="resume-close"><i class="fa-solid fa-xmark"></i></button>
+      <div class="resume-preview-wrapper">
+        <div class="resume-header">
+          <h2>Shubh Jaiswal</h2>
+          <p class="text-cyan">Full-Stack Web Developer &amp; Computer Science Engineer</p>
+          <p>Email: sj7518378908@gmail.com | Mobile: +(91) 7518378908 | Location: Siswa, Maharajganj, UP</p>
+        </div>
+        <hr class="glass-divider"/>
+        <div class="resume-section-block">
+          <h3><i class="fa-solid fa-briefcase text-violet"></i> Professional Experience</h3>
+          <h4>Techpile Technology Pvt. Ltd. (Aug 2024 - Oct 2025)</h4>
+          <p>Web Development Training, Django Backend &amp; UI Integration</p>
+          <ul>
+            <li>Engineered backend business logic using Python and Django web framework.</li>
+            <li>Designed SQL database schemas using SQLite3 &amp; MySQL.</li>
+            <li>Integrated dynamic frontend templates using HTML5, CSS3, JavaScript, and Bootstrap.</li>
+          </ul>
+        </div>
+        <div class="resume-section-block">
+          <h3><i class="fa-solid fa-graduation-cap text-cyan"></i> Education</h3>
+          <h4>Mahamaya Polytechnic of Information Technology, Gorakhpur</h4>
+          <p>Diploma in Computer Science &amp; Engineering</p>
+        </div>
+        <div class="resume-section-block">
+          <h3><i class="fa-solid fa-code text-cyan"></i> Key Technical Skills</h3>
+          <p><strong>Languages:</strong> Python, C, Java, JavaScript (ES6+), SQL</p>
+          <p><strong>Frameworks &amp; Libraries:</strong> Django, React JS, Node JS, Bootstrap, Tailwind CSS</p>
+          <p><strong>Databases:</strong> SQLite3, MySQL, MongoDB</p>
+        </div>
+        <div class="resume-actions-row">
+          <button class="cta-btn primary-glass-btn" id="download-pdf-btn">
+            <i class="fa-solid fa-download"></i>
+            <span>Download PDF Copy</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script type="module" src="/fluid-canvas.js"></script>
+  <script type="module" src="/orbit-canvas.js"></script>
+  <script type="module" src="/code-snippets.js"></script>
+  <script type="module" src="/main.js"></script>
+</body>
+</html>
