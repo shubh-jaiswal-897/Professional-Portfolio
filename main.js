@@ -81,6 +81,9 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // 10. Nav Scroll Highlight
   initNavScroll();
+
+  // 11. Responsive Mobile Menu
+  initMobileMenu();
 });
 
 /* CUSTOM CURSOR */
@@ -95,13 +98,13 @@ function initCustomCursor() {
   window.addEventListener('mousemove', (e) => {
     mouseX = e.clientX;
     mouseY = e.clientY;
-    dot.style.transform = `translate(${mouseX - 4}px, ${mouseY - 4}px)`;
   });
 
   function renderCursor() {
     glowX += (mouseX - glowX) * 0.1;
     glowY += (mouseY - glowY) * 0.1;
-    glow.style.transform = `translate(${glowX - 200}px, ${glowY - 200}px)`;
+    glow.style.transform = `translate3d(${glowX - 200}px, ${glowY - 200}px, 0px)`;
+    dot.style.transform = `translate3d(${mouseX - 4}px, ${mouseY - 4}px, 0px)`;
     requestAnimationFrame(renderCursor);
   }
   renderCursor();
@@ -417,6 +420,39 @@ function initNavScroll() {
       link.classList.remove('active');
       if (link.getAttribute('href') === `#${current}`) {
         link.classList.add('active');
+      }
+    });
+  });
+}
+
+/* MOBILE NAVIGATION MENU */
+function initMobileMenu() {
+  const menuBtn = document.getElementById('mobile-menu-btn');
+  const navLinks = document.getElementById('nav-links');
+  if (!menuBtn || !navLinks) return;
+
+  menuBtn.addEventListener('click', () => {
+    navLinks.classList.toggle('active');
+    
+    // Toggle the bars/xmark icon
+    const icon = menuBtn.querySelector('i');
+    if (icon) {
+      if (navLinks.classList.contains('active')) {
+        icon.className = 'fa-solid fa-xmark';
+      } else {
+        icon.className = 'fa-solid fa-bars-staggered';
+      }
+    }
+    audioEngine.playClick();
+  });
+
+  // Close menu on link click
+  navLinks.querySelectorAll('.nav-link').forEach((link) => {
+    link.addEventListener('click', () => {
+      navLinks.classList.remove('active');
+      const icon = menuBtn.querySelector('i');
+      if (icon) {
+        icon.className = 'fa-solid fa-bars-staggered';
       }
     });
   });

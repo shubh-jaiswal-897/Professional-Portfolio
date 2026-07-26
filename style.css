@@ -1697,6 +1697,15 @@ button {
 
 /* RESPONSIVE MEDIA QUERIES */
 @media (max-width: 1024px) {
+  .section-padding {
+    padding: 5rem 0;
+  }
+  .section-header {
+    margin-bottom: 3rem;
+  }
+  .timeline-item {
+    margin-bottom: 3rem;
+  }
   .hero-grid {
     grid-template-columns: 1fr;
   }
@@ -1729,7 +1738,63 @@ button {
 }
 
 @media (max-width: 768px) {
+  .section-padding {
+    padding: 3rem 0;
+  }
+  .section-header {
+    margin-bottom: 2rem;
+  }
+  .hero-section {
+    padding-top: 6.5rem;
+    padding-bottom: 2.5rem;
+    min-height: auto;
+  }
+  .timeline-item {
+    margin-bottom: 2rem;
+  }
+  .bento-grid {
+    margin-top: 1.5rem;
+  }
+  .orbit-canvas-stage {
+    height: 380px;
+  }
   .nav-links {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    position: absolute;
+    top: calc(100% + 0.75rem);
+    left: 0;
+    width: 100%;
+    background: rgba(11, 12, 16, 0.95);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 20px;
+    padding: 1.5rem;
+    gap: 1.25rem;
+    box-shadow: var(--glass-shadow);
+    opacity: 0;
+    transform: scale(0.95) translateY(-10px);
+    pointer-events: none;
+    transition: opacity 0.3s cubic-bezier(0.16, 1, 0.3, 1), transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    z-index: 1000;
+  }
+  .nav-links.active {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+    pointer-events: auto;
+  }
+  .nav-link {
+    padding: 0.75rem 1rem;
+    border-radius: 10px;
+    text-align: center;
+    width: 100%;
+  }
+  .nav-link:hover, .nav-link.active {
+    background: rgba(255, 255, 255, 0.05);
+  }
+  .nav-link.active::after {
     display: none;
   }
   .mobile-toggle {
@@ -1754,3 +1819,37 @@ button {
     display: none;
   }
 }
+
+@media (max-width: 600px) {
+  .orbit-tooltip {
+    position: relative;
+    top: auto;
+    right: auto;
+    width: 100%;
+    margin-bottom: 1.5rem;
+  }
+  .contact-wrapper {
+    padding: 2rem 1.5rem;
+  }
+}
+
+@media (max-width: 576px) {
+  .status-pill {
+    display: none;
+  }
+}
+
+@media (max-width: 480px) {
+  .glass-code-card {
+    width: 280px;
+  }
+  .card-python {
+    left: 0;
+    top: 5%;
+  }
+  .card-django {
+    left: 5%;
+    top: 48%;
+  }
+}
+

@@ -137,7 +137,9 @@ class AntiGravityFluidEngine {
   }
 }
 
-// Auto-start engine when DOM is ready
-document.addEventListener('DOMContentLoaded', () => {
-  new AntiGravityFluidEngine('fluid-canvas');
+// Auto-start engine after window loads to prevent CPU blocking during rendering
+window.addEventListener('load', () => {
+  setTimeout(() => {
+    new AntiGravityFluidEngine('fluid-canvas');
+  }, 100);
 });

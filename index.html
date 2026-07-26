@@ -9,10 +9,16 @@
   <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,300;0,400;0,600;0,700;1,400&family=Outfit:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,300;0,400;0,600;0,700;1,400&family=Outfit:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+  <noscript>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,300;0,400;0,600;0,700;1,400&family=Outfit:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  </noscript>
   
   <!-- FontAwesome Icons -->
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" media="print" onload="this.media='all'" />
+  <noscript>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  </noscript>
 
   <!-- Master Styles -->
   <link rel="stylesheet" href="./style.css" />
@@ -76,10 +82,6 @@
       <div class="container hero-grid">
         <!-- Hero Text Content -->
         <div class="hero-text-block">
-          <div class="badge-tag glass-tag">
-            <i class="fa-solid fa-wand-magic-sparkles text-cyan"></i>
-            <span>Anti-Gravity Fluid Spatial UI/UX</span>
-          </div>
 
           <h1 class="hero-title">
             <span class="gradient-text-cyan-violet">Shubh Jaiswal</span>
@@ -279,18 +281,47 @@
             <div class="timeline-progress"></div>
           </div>
 
-          <!-- Timeline Item 1: Experience -->
+          <!-- Timeline Item 1: B.Tech in CSE -->
           <div class="timeline-item timeline-left">
             <div class="timeline-badge glass-badge">
-              <i class="fa-solid fa-laptop-code text-cyan"></i>
+              <i class="fa-solid fa-graduation-cap text-cyan"></i>
             </div>
             <div class="timeline-content glass-card glowing-hover">
               <div class="timeline-meta">
-                <span class="timeline-date-chip text-cyan"><i class="fa-regular fa-calendar"></i> Aug 2024 - Oct 2025</span>
+                <span class="timeline-date-chip text-cyan"><i class="fa-regular fa-calendar"></i> 2025 - 2028</span>
+                <span class="timeline-type-chip">B.Tech Degree</span>
+              </div>
+              <h3 class="timeline-title">B.Tech in Computer Science &amp; Engineering</h3>
+              <h4 class="timeline-company text-violet">
+                <i class="fa-solid fa-university"></i> Buddha Institute of Technology, GIDA, Gorakhpur
+              </h4>
+              <p class="timeline-text">
+                Pursuing comprehensive education in Computer Science and Engineering, specializing in <strong>Machine Learning</strong> and <strong>Data Science</strong>. Learning to build scalable systems, deploy intelligent algorithms, and master advanced database schemas.
+              </p>
+              <div class="tech-tag-cloud">
+                <span class="tech-badge">C++</span>
+                <span class="tech-badge">SQL</span>
+                <span class="tech-badge">MongoDB</span>
+                <span class="tech-badge">Python</span>
+                <span class="tech-badge">Java</span>
+                <span class="tech-badge">Machine Learning</span>
+                <span class="tech-badge">Data Science</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Timeline Item 2: Experience -->
+          <div class="timeline-item timeline-right">
+            <div class="timeline-badge glass-badge">
+              <i class="fa-solid fa-laptop-code text-violet"></i>
+            </div>
+            <div class="timeline-content glass-card glowing-hover">
+              <div class="timeline-meta">
+                <span class="timeline-date-chip text-violet"><i class="fa-regular fa-calendar"></i> Aug 2024 - Oct 2025</span>
                 <span class="timeline-type-chip">Professional Training</span>
               </div>
               <h3 class="timeline-title">Web Development Training, Django Backend &amp; UI Integration</h3>
-              <h4 class="timeline-company text-violet">
+              <h4 class="timeline-company text-cyan">
                 <i class="fa-solid fa-building"></i> Techpile Technology Pvt. Ltd.
               </h4>
               <p class="timeline-text">
@@ -308,18 +339,18 @@
             </div>
           </div>
 
-          <!-- Timeline Item 2: Education -->
-          <div class="timeline-item timeline-right">
+          <!-- Timeline Item 3: Education -->
+          <div class="timeline-item timeline-left">
             <div class="timeline-badge glass-badge">
-              <i class="fa-solid fa-graduation-cap text-violet"></i>
+              <i class="fa-solid fa-graduation-cap text-cyan"></i>
             </div>
             <div class="timeline-content glass-card glowing-hover">
               <div class="timeline-meta">
-                <span class="timeline-date-chip text-violet"><i class="fa-regular fa-calendar"></i> Diploma Program</span>
+                <span class="timeline-date-chip text-cyan"><i class="fa-regular fa-calendar"></i> Diploma Program</span>
                 <span class="timeline-type-chip">Computer Science Engineering</span>
               </div>
               <h3 class="timeline-title">Diploma in Computer Science</h3>
-              <h4 class="timeline-company text-cyan">
+              <h4 class="timeline-company text-violet">
                 <i class="fa-solid fa-university"></i> Mahamaya Polytechnic of Information Technology, Gorakhpur
               </h4>
               <p class="timeline-text">
@@ -769,7 +800,10 @@
         </div>
         <div class="resume-section-block">
           <h3><i class="fa-solid fa-graduation-cap text-cyan"></i> Education</h3>
-          <h4>Mahamaya Polytechnic of Information Technology, Gorakhpur</h4>
+          <h4>Buddha Institute of Technology, GIDA, Gorakhpur (2025 - 2028)</h4>
+          <p>B.Tech in Computer Science &amp; Engineering (Specialization: Machine Learning &amp; Data Science)</p>
+          <p style="font-size:0.85rem; color:var(--text-muted); margin-top:0.25rem;">Skills: C++, SQL, MongoDB, Python, Java</p>
+          <h4 style="margin-top:0.75rem;">Mahamaya Polytechnic of Information Technology, Gorakhpur</h4>
           <p>Diploma in Computer Science &amp; Engineering</p>
         </div>
         <div class="resume-section-block">

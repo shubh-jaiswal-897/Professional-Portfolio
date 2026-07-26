@@ -268,7 +268,9 @@ class TechOrbitEngine {
   }
 }
 
-// Auto-initialize when canvas exists
-document.addEventListener('DOMContentLoaded', () => {
-  new TechOrbitEngine('orbit-canvas');
+// Auto-initialize when canvas exists, deferred to window load to optimize rendering speed
+window.addEventListener('load', () => {
+  setTimeout(() => {
+    new TechOrbitEngine('orbit-canvas');
+  }, 150);
 });
