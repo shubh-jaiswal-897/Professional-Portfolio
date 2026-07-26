@@ -368,8 +368,47 @@ function initContactForm() {
     audioEngine.playClick();
 
     const name = document.getElementById('form-name')?.value || 'Friend';
-    showToast(`Thank you ${name}! Your message has been transmitted successfully.`);
-    form.reset();
+    const email = document.getElementById('form-email')?.value;
+    const subject = document.getElementById('form-subject')?.value;
+    const message = document.getElementById('form-message')?.value;
+    const submitBtn = document.getElementById('submit-btn');
+
+    // Show sending state
+    if (submitBtn) {
+      submitBtn.disabled = true;
+      const btnSpan = submitBtn.querySelector('.btn-content span');
+      if (btnSpan) btnSpan.textContent = 'Sending Message...';
+    }
+
+    fetch('https://formsubmit.co/ajax/sj7518378908@gmail.com', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'Accept': 'application/json'
+      },
+      body: JSON.stringify({
+        name: name,
+        email: email,
+        subject: subject,
+        message: message
+      })
+    })
+    .then(response => response.json())
+    .then(data => {
+      showToast(`Thank you ${name}! Your message has been sent successfully.`);
+      form.reset();
+    })
+    .catch(error => {
+      console.error('Error submitting form:', error);
+      showToast('Oops! Failed to send. Please try again or direct email.');
+    })
+    .finally(() => {
+      if (submitBtn) {
+        submitBtn.disabled = false;
+        const btnSpan = submitBtn.querySelector('.btn-content span');
+        if (btnSpan) btnSpan.textContent = "Let's Connect — Shubh Jaiswal";
+      }
+    });
   });
 }
 
