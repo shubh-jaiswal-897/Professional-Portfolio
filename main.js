@@ -510,28 +510,22 @@ function initPreloader() {
     preloader.classList.add('fade-out');
   };
 
-  const windowLoadPromise = new Promise(resolve => {
-    if (document.readyState === 'complete') {
-      resolve();
-    } else {
-      window.addEventListener('load', resolve);
-    }
-  });
-
-  // Wait for both assets (load event) and all fonts/icons (document.fonts.ready) to be fully loaded
-  Promise.all([
-    windowLoadPromise,
-    document.fonts ? document.fonts.ready : Promise.resolve()
-  ]).then(() => {
+  const startFade = () => {
     if (progress) {
-      progress.style.transition = 'width 0.3s ease-out';
+      progress.style.transition = 'width 0.4s cubic-bezier(0.16, 1, 0.3, 1)';
       progress.style.width = '100%';
     }
-    setTimeout(fadeOut, 300);
-  }).catch(() => {
-    fadeOut();
-  });
+    setTimeout(fadeOut, 350);
+  };
 
-  // Fallback: don't let the user wait more than 3.5 seconds under any circumstances
-  setTimeout(fadeOut, 3500);
+  // Dismiss preloader as soon as HTML layout is parsed (under 200ms) rather than waiting for fonts/CDNs
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', startFade);
+  } else {
+    startFade();
+  }
+
+  // Safety fallbacks
+  window.addEventListener('load', fadeOut);
+  setTimeout(fadeOut, 2000);
 }

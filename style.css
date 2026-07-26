@@ -1962,4 +1962,36 @@ button {
   to { opacity: 1; }
 }
 
+/* ==========================================================================
+   LAYOUT SHIFT & ICON SPACE RESERVATION OPTIMIZATIONS
+   ========================================================================== */
+.contact-item i {
+  width: 16px;
+  text-align: center;
+  display: inline-block;
+}
+
+.bento-tech-tag i {
+  width: 14px;
+  text-align: center;
+  display: inline-block;
+}
+
+.cta-btn i, 
+.primary-glass-btn i, 
+.secondary-glass-btn i, 
+.bento-btn i, 
+.cta-neon-glass-btn i {
+  width: 16px;
+  text-align: center;
+  display: inline-block;
+}
+
+.nav-link i {
+  width: 14px;
+  text-align: center;
+  display: inline-block;
+}
+
+
 
