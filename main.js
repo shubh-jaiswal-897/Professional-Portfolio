@@ -503,12 +503,22 @@ function initMobileMenu() {
 /* PRELOADER CONTROLLER */
 function initPreloader() {
   const preloader = document.getElementById('preloader');
+  const progress = document.querySelector('.bar-progress');
   if (!preloader) return;
 
+  const fadeOut = () => {
+    preloader.classList.add('fade-out');
+  };
+
+  // When window is fully loaded
   window.addEventListener('load', () => {
-    // Wait for the loading bar progress animation to complete
-    setTimeout(() => {
-      preloader.classList.add('fade-out');
-    }, 1800);
+    if (progress) {
+      progress.style.transition = 'width 0.3s ease-out';
+      progress.style.width = '100%';
+    }
+    setTimeout(fadeOut, 300);
   });
+
+  // Fallback: don't let the user wait more than 3 seconds under any circumstances
+  setTimeout(fadeOut, 3000);
 }

@@ -30,6 +30,7 @@ class TechOrbitEngine {
     this.isDragging = false;
     this.lastMouse = { x: 0, y: 0 };
     this.hoveredNode = null;
+    this.isVisible = true; // Visibility flag for optimization
 
     this.init();
   }
@@ -37,6 +38,16 @@ class TechOrbitEngine {
   init() {
     this.resize();
     window.addEventListener('resize', () => this.resize());
+
+    // Setup intersection observer to pause rendering when out of viewport
+    if ('IntersectionObserver' in window) {
+      this.observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          this.isVisible = entry.isIntersecting;
+        });
+      }, { threshold: 0.05 });
+      this.observer.observe(this.canvas);
+    }
 
     // Generate 3D spherical positions (Fibonacci sphere distribution)
     const count = TECH_NODES.length;
@@ -178,6 +189,11 @@ class TechOrbitEngine {
   }
 
   animate() {
+    if (!this.isVisible) {
+      requestAnimationFrame(() => this.animate());
+      return;
+    }
+
     this.ctx.clearRect(0, 0, this.width, this.height);
 
     // Apply rotation

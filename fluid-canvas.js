@@ -10,8 +10,11 @@ class AntiGravityFluidEngine {
     
     this.ctx = this.canvas.getContext('2d');
     this.particles = [];
-    this.numParticles = 55;
-    this.mouse = { x: null, y: null, radius: 220, active: false };
+    
+    // Mobile screen optimization
+    const isMobile = window.innerWidth < 768;
+    this.numParticles = isMobile ? 18 : 55;
+    this.mouse = { x: null, y: null, radius: isMobile ? 120 : 220, active: false };
     
     this.init();
   }
@@ -61,6 +64,7 @@ class AntiGravityFluidEngine {
 
   animate() {
     this.ctx.clearRect(0, 0, this.width, this.height);
+    const isMobile = window.innerWidth < 768;
 
     // Draw subtle connecting anti-gravity fluid lines
     for (let i = 0; i < this.particles.length; i++) {
@@ -76,10 +80,16 @@ class AntiGravityFluidEngine {
           this.ctx.beginPath();
           this.ctx.moveTo(p1.x, p1.y);
           this.ctx.lineTo(p2.x, p2.y);
-          const strokeGradient = this.ctx.createLinearGradient(p1.x, p1.y, p2.x, p2.y);
-          strokeGradient.addColorStop(0, p1.glowColor.replace('0.6', `${alpha}`));
-          strokeGradient.addColorStop(1, p2.glowColor.replace('0.6', `${alpha}`));
-          this.ctx.strokeStyle = strokeGradient;
+          
+          if (isMobile) {
+            // Mobile optimization: Use simple solid stroke instead of creating linear gradients
+            this.ctx.strokeStyle = `rgba(0, 240, 255, ${alpha * 0.5})`;
+          } else {
+            const strokeGradient = this.ctx.createLinearGradient(p1.x, p1.y, p2.x, p2.y);
+            strokeGradient.addColorStop(0, p1.glowColor.replace('0.6', `${alpha}`));
+            strokeGradient.addColorStop(1, p2.glowColor.replace('0.6', `${alpha}`));
+            this.ctx.strokeStyle = strokeGradient;
+          }
           this.ctx.lineWidth = 1;
           this.ctx.stroke();
         }
@@ -123,8 +133,11 @@ class AntiGravityFluidEngine {
 
       // Draw particle with volumetric glow
       this.ctx.save();
-      this.ctx.shadowBlur = 15;
-      this.ctx.shadowColor = p.color;
+      if (!isMobile) {
+        // Disable shadowBlur on mobile for massive rendering performance boost
+        this.ctx.shadowBlur = 15;
+        this.ctx.shadowColor = p.color;
+      }
       this.ctx.fillStyle = p.color;
       this.ctx.globalAlpha = p.alpha;
       this.ctx.beginPath();
