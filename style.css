@@ -1872,3 +1872,94 @@ button {
   }
 }
 
+/* ==========================================================================
+   SCI-FI GLASSMORPHIC PRELOADER STYLES
+   ========================================================================== */
+.preloader-backdrop {
+  position: fixed;
+  inset: 0;
+  background: #0B0C10; /* Match --bg-obsidian to block unstyled flashes */
+  z-index: 999999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1), visibility 0.6s;
+}
+
+.preloader-backdrop.fade-out {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.preloader-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.preloader-logo {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--cyan-electric), var(--violet-neon));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 0 30px var(--cyan-glow);
+  animation: preloader-pulse 2s infinite ease-in-out;
+}
+
+.logo-circle {
+  font-family: var(--font-heading);
+  font-size: 1.75rem;
+  font-weight: 900;
+  color: #000;
+}
+
+.preloader-loading-bar {
+  width: 220px;
+  height: 4px;
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: 99px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.bar-progress {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, var(--cyan-electric), var(--violet-neon));
+  border-radius: 99px;
+  animation: loading-bar-run 1.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.preloader-status-text {
+  font-family: var(--font-code);
+  font-size: 0.75rem;
+  letter-spacing: 0.15em;
+  color: var(--cyan-electric);
+  text-shadow: 0 0 10px var(--cyan-glow);
+  animation: text-pulse 1s infinite alternate;
+}
+
+@keyframes preloader-pulse {
+  0% { transform: scale(1); box-shadow: 0 0 30px var(--cyan-glow); }
+  50% { transform: scale(1.05); box-shadow: 0 0 50px var(--cyan-glow), 0 0 30px var(--violet-glow); }
+  100% { transform: scale(1); box-shadow: 0 0 30px var(--cyan-glow); }
+}
+
+@keyframes loading-bar-run {
+  0% { width: 0%; }
+  30% { width: 45%; }
+  70% { width: 85%; }
+  100% { width: 100%; }
+}
+
+@keyframes text-pulse {
+  from { opacity: 0.6; }
+  to { opacity: 1; }
+}
+
+

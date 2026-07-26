@@ -84,6 +84,9 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // 11. Responsive Mobile Menu
   initMobileMenu();
+
+  // 12. Glassmorphic Preloader
+  initPreloader();
 });
 
 /* CUSTOM CURSOR */
@@ -494,5 +497,18 @@ function initMobileMenu() {
         icon.className = 'fa-solid fa-bars-staggered';
       }
     });
+  });
+}
+
+/* PRELOADER CONTROLLER */
+function initPreloader() {
+  const preloader = document.getElementById('preloader');
+  if (!preloader) return;
+
+  window.addEventListener('load', () => {
+    // Wait for the loading bar progress animation to complete
+    setTimeout(() => {
+      preloader.classList.add('fade-out');
+    }, 1800);
   });
 }
