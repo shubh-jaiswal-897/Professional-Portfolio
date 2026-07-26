@@ -1818,6 +1818,16 @@ button {
   .card-c, .card-java {
     display: none;
   }
+  .method-value {
+    word-break: break-all;
+    overflow-wrap: anywhere;
+  }
+  .cta-neon-glass-btn {
+    padding: 1.1rem 1.25rem;
+  }
+  .btn-content {
+    font-size: 1rem;
+  }
 }
 
 @media (max-width: 600px) {
@@ -1850,6 +1860,15 @@ button {
   .card-django {
     left: 5%;
     top: 48%;
+  }
+  .method-value {
+    font-size: 0.85rem;
+  }
+  .cta-neon-glass-btn {
+    padding: 1.1rem 1rem;
+  }
+  .btn-content {
+    font-size: 0.95rem;
   }
 }
 
